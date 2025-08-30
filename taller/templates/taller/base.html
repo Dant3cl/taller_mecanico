@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Taller Mecánico</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}">Inicio</a>
+        <a href="{% url 'vehiculo_list' %}">Vehículos</a>
+        <a href="{% url 'mecanico_list' %}">Mecánicos</a>
+        <a href="{% url 'procedimiento_list' %}">Procedimientos</a>
+        <a href="{% url 'admin:index' %}" class="admin-link">Admin</a>
+    </nav>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>

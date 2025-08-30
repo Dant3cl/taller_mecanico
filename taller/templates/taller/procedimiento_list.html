@@ -1,0 +1,33 @@
+{% extends 'taller/base.html' %}
+
+{% block content %}
+    <h1>Procedimientos</h1>
+    <a href="{% url 'procedimiento_create' %}" class="btn">Añadir Procedimiento</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Mecánico</th>
+                <th>Vehículo</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for procedimiento in object_list %}
+                <tr>
+                    <td>{{ procedimiento.nombre }}</td>
+                    <td>{{ procedimiento.mecanico }}</td>
+                    <td>{{ procedimiento.vehiculo }}</td>
+                    <td>{{ procedimiento.descripcion|truncatewords:10 }}</td>
+                    <td class="actions">
+                        <a href="{% url 'procedimiento_update' procedimiento.pk %}" class="btn btn-edit">Editar</a>
+                        <a href="{% url 'procedimiento_delete' procedimiento.pk %}" class="btn btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">No hay procedimientos registrados.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
